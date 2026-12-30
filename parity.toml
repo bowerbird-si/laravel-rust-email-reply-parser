@@ -1,0 +1,265 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+schema = 1
+
+[upstream]
+package = "willdurand/email-reply-parser"
+version = "2.10.0"
+commit = "f25f8c6c3cb876112e3857eb3da15e38e44e4725"     # the full commit SHA of that release
+license = "MIT"
+url = "https://github.com/willdurand/EmailReplyParser"
+
+[environment]
+# The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
+image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
+php = "8.4"
+
+[environment.packages]
+"willdurand/email-reply-parser" = "2.10.0"
+
+[regenerate]
+setup = "install-php-extensions @composer >/dev/null"
+command = "conformance/generate.sh"
+outputs = ["conformance/fixtures"]
+
+[fixtures]
+count = 47
+source = "self"
+
+[parity]
+level = "full"
+verified = 2026-12-30
+
+[[ability]]
+id = "mail.read"
+upstream = "EmailReplyParser::read and EmailParser::parse, CRLF and CR"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#inline"]
+
+[[ability]]
+id = "mail.reply"
+upstream = "EmailReplyParser::parseReply and Email::getVisibleText"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#bottom"]
+
+[[ability]]
+id = "mail.fragments"
+upstream = "Email::getFragments and Fragment content, string, hidden, signature, quoted and empty getters"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#nested"]
+
+[[ability]]
+id = "mail.blank"
+upstream = "Fragment::isEmpty and empty mail"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#blank"]
+
+[[ability]]
+id = "mail.quote"
+upstream = "QUOTE_REGEX and unquoted history"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#unquoted"]
+
+[[ability]]
+id = "mail.signature"
+upstream = "Signature markers, mobile and Windows Mail"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#sig-windows"]
+
+[[ability]]
+id = "mail.builder"
+upstream = "FragmentDTO and createEmail"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#builder"]
+
+[[ability]]
+id = "mail.patterns"
+upstream = "Quote header regex getter and setter"
+core = true
+status = "diverged"
+reason = "Custom headers use native regular expressions so that matching has a linear bound."
+tests = ["conformance/fixtures/mail.json#custom-header", "crates/laravel-rust-email-reply-parser/tests/mail.rs::patterns"]
+
+[[ability]]
+id = "mail.custom"
+upstream = "Signature regex getter and setter"
+core = true
+status = "diverged"
+reason = "Custom signatures use native regular expressions and invalid syntax returns an error."
+tests = ["conformance/fixtures/mail.json#custom-signature", "crates/laravel-rust-email-reply-parser/tests/mail.rs::patterns"]
+
+[[ability]]
+id = "mail.types"
+upstream = "Non-string input returns an empty Email"
+core = true
+status = "diverged"
+reason = "Typed entry points accept text or bytes. Pass an empty Email for missing mail."
+tests = ["conformance/fixtures/mail.json#empty", "crates/laravel-rust-email-reply-parser/tests/mail.rs::missing_body"]
+
+[[ability]]
+id = "mail.header.en"
+upstream = "Header recognition and folding: en"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-en"]
+
+[[ability]]
+id = "mail.header.fr"
+upstream = "Header recognition and folding: fr"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-fr"]
+
+[[ability]]
+id = "mail.header.es"
+upstream = "Header recognition and folding: es"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-es"]
+
+[[ability]]
+id = "mail.header.ca"
+upstream = "Header recognition and folding: ca"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-ca"]
+
+[[ability]]
+id = "mail.header.it"
+upstream = "Header recognition and folding: it"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-it"]
+
+[[ability]]
+id = "mail.header.ru"
+upstream = "Header recognition and folding: ru"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-ru"]
+
+[[ability]]
+id = "mail.header.uk"
+upstream = "Header recognition and folding: uk"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-uk"]
+
+[[ability]]
+id = "mail.header.nl"
+upstream = "Header recognition and folding: nl"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-nl"]
+
+[[ability]]
+id = "mail.header.pl"
+upstream = "Header recognition and folding: pl"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-pl"]
+
+[[ability]]
+id = "mail.header.dnia"
+upstream = "Header recognition and folding: dnia"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-dnia"]
+
+[[ability]]
+id = "mail.header.sv"
+upstream = "Header recognition and folding: sv"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-sv"]
+
+[[ability]]
+id = "mail.header.de"
+upstream = "Header recognition and folding: de"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-de"]
+
+[[ability]]
+id = "mail.header.zh"
+upstream = "Header recognition and folding: zh"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-zh"]
+
+[[ability]]
+id = "mail.header.ko"
+upstream = "Header recognition and folding: ko"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-ko"]
+
+[[ability]]
+id = "mail.header.ja"
+upstream = "Header recognition and folding: ja"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-ja"]
+
+[[ability]]
+id = "mail.header.schrieb"
+upstream = "Header recognition and folding: schrieb"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-schrieb"]
+
+[[ability]]
+id = "mail.header.outlook"
+upstream = "Header recognition and folding: outlook"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-outlook"]
+
+[[ability]]
+id = "mail.header.china"
+upstream = "Header recognition and folding: china"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-china"]
+
+[[ability]]
+id = "mail.header.de_from"
+upstream = "Header recognition and folding: de_from"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-de-from"]
+
+[[ability]]
+id = "mail.header.van"
+upstream = "Header recognition and folding: van"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-van"]
+
+[[ability]]
+id = "mail.header.da"
+upstream = "Header recognition and folding: da"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-da"]
+
+[[ability]]
+id = "mail.header.date"
+upstream = "Header recognition and folding: date"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-date"]
+
+[[ability]]
+id = "mail.header.no"
+upstream = "Header recognition and folding: no"
+core = true
+status = "covered"
+tests = ["conformance/fixtures/mail.json#header-no"]

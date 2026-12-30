@@ -1,0 +1,31 @@
+[package]
+name = "laravel-rust-email-reply-parser"
+description = "Rust port of willdurand/email-reply-parser: extract the visible reply from a plain text email. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-email-reply-parser"
+readme = "README.md"
+keywords = ["laravel", "email-reply-parser", "willdurand"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+regex = "1"
+memchr = "2"
+laravel-rust = { version = "0.7", default-features = false, optional = true }
+
+[features]
+default = ["laravel"]
+laravel = ["dep:laravel-rust"]
+
+[dev-dependencies]
+serde_json = "1"
+hex = "0.4"
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "laravel-rust-email-reply-parser-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+laravel-rust-email-reply-parser = { path = "../crates/laravel-rust-email-reply-parser", default-features = false }
+
+[[bin]]
+name = "read"
+path = "fuzz_targets/read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "custom"
+path = "fuzz_targets/custom.rs"
+test = false
+doc = false
+bench = false

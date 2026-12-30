@@ -1,0 +1,33 @@
+tagline = "Extract the visible reply from plain text email in Laravel for Rust."
+lead = "Turn an inbound email into a ticket comment or inspect the quoted history and signature separately."
+install = "cargo add laravel-rust-email-reply-parser@0.1"
+
+[[feature]]
+title = "Keep the new text"
+text = "Join visible fragments while preserving inline replies."
+
+[[feature]]
+title = "Inspect the history"
+text = "Read each fragment and its quote, signature and visibility flags."
+
+[[feature]]
+title = "Recognize wrapped headers"
+text = "Apply 21 header patterns in the same order as the PHP parser."
+
+[[feature]]
+title = "Configure Laravel"
+text = "Add a local header or replace signature detection through the application environment."
+
+[[example]]
+title = "Read an inbound reply"
+text = "The visible reply is Tuesday works."
+lang = "rust"
+code = '''
+//! Extract a reply from the decoded plain text part of inbound mail.
+use laravel_rust_email_reply_parser::parse_reply;
+
+fn main() {
+    let body = "Tuesday works.\n\nOn Monday, Desk wrote:\n> When?";
+    assert_eq!(parse_reply(body), "Tuesday works.");
+}
+'''
