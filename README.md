@@ -68,6 +68,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-email-reply-parser/
 <!-- kit:related -->
 ## Related packages
 
+- [`laravel-go-email-reply-parser`](https://github.com/bowerbird-si/laravel-go-email-reply-parser): the Go version of this package.
 - [`laravel-rust-mail-mime`](https://github.com/bowerbird-si/laravel-rust-mail-mime): decode the plain text part before extracting a reply.
 - [`laravel-rust-imap`](https://github.com/bowerbird-si/laravel-rust-imap): fetch inbound messages from a mailbox.
 <!-- /kit:related -->
